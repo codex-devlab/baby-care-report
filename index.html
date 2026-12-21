@@ -194,14 +194,17 @@
     background:color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter:saturate(160%) blur(14px);
     -webkit-backdrop-filter:saturate(160%) blur(14px);
+    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;max-width:100%;
   }
+  nav.tabs::-webkit-scrollbar{display:none}
   nav.tabs button{
-    flex:1 1 0;min-width:0;appearance:none;border:1px solid var(--line);
+    flex:1 0 auto;min-width:0;appearance:none;border:1px solid var(--line);
     background:var(--paper);color:var(--ink2);
-    font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:-.03em;
-    padding:9px 3px;border-radius:10px;cursor:pointer;
+    font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:-.04em;
+    padding:8px 6px;border-radius:10px;cursor:pointer;
     transition:background .18s, color .18s, border-color .18s, transform .12s;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;
   }
   nav.tabs button:active{transform:scale(.975)}
   nav.tabs button[aria-selected="true"]{
@@ -905,8 +908,106 @@
   .rplist li em{font-style:normal;font-family:var(--num);font-weight:700;color:var(--sage);letter-spacing:-.03em}
   .rplist.warn li::before{background:var(--coral)}
   .rplist.warn li em{color:var(--coral)}
+
+  /* ---------- 트림 자세 탭 ---------- */
+  .burp-top{margin:2px 2px 16px}
+  .burp-top h2{margin:0 0 5px}
+  .burp-top .desc{margin-bottom:11px}
+  .burp-sec[hidden]{display:none}
+  .burp-sechead{margin:2px 2px 10px}
+  .burp-sechead h2{margin:0 0 3px}
+  .burp-sechead .desc{margin-bottom:0}
+  .burp-figcard{padding:10px 10px 10px;margin-bottom:12px}
+  .burp-figcap{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:2px 3px 9px;
+  }
+  .burp-figcap .cap-t{font-family:var(--num);font-size:9.5px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+  .burp-zoomhint{
+    display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;
+    font-size:11px;font-weight:600;color:var(--sage);letter-spacing:-.02em;
+  }
+  .burp-zoomhint svg{width:12px;height:12px}
+  .burp-imgbtn{
+    display:block;width:100%;padding:0;margin:0;border:0;background:none;
+    border-radius:12px;overflow:hidden;cursor:zoom-in;position:relative;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .burp-imgbtn:active{opacity:.9}
+  .burp-imgbtn img{
+    display:block;width:100%;height:auto;border-radius:12px;
+    border:1px solid var(--line2);background:#FBF6EC;
+  }
+  .burp-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 12px}
+  @media (min-width:720px){.burp-grid{grid-template-columns:1fr 1fr}}
+  .burp-item{
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:13px 14px 13px;box-shadow:var(--shadow);min-width:0;
+  }
+  .burp-head{display:flex;align-items:flex-start;gap:8px;margin:0 0 6px}
+  .burp-num{
+    flex:0 0 auto;width:20px;height:20px;border-radius:50%;margin-top:2px;
+    background:var(--sage-soft);color:var(--sage);
+    font-family:var(--num);font-size:10.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .burp-item h4{
+    font-family:var(--display);font-size:15.5px;font-weight:600;
+    letter-spacing:-.03em;line-height:1.4;margin:0;word-break:keep-all;
+  }
+  .burp-item p{margin:0;font-size:12.5px;line-height:1.68;color:var(--ink2);letter-spacing:-.02em;word-break:keep-all}
+  .burp-item .burp-point{
+    display:inline-block;margin-top:8px;
+    font-size:11.5px;font-weight:600;line-height:1.5;letter-spacing:-.02em;
+    color:var(--coral);background:var(--coral-soft);border-radius:8px;padding:3px 8px;
+  }
+  .burp-tipbox{background:color-mix(in srgb, var(--coral-soft) 34%, var(--paper))}
+  .burp-tipbox h3{margin-bottom:9px}
+  .burp-sit li b{display:inline}
+
+  /* 라이트박스 */
+  body.lb-open{overflow:hidden}
+  .lightbox{
+    position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;
+    background:rgba(18,15,12,.97);
+    padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+  }
+  .lightbox[hidden]{display:none}
+  .lb-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:10px 12px;flex:0 0 auto;color:#F4EDE1;
+  }
+  .lb-title{
+    font-size:12.5px;font-weight:600;letter-spacing:-.02em;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;
+  }
+  .lb-acts{display:flex;gap:6px;flex:0 0 auto}
+  .lb-btn{
+    appearance:none;min-height:44px;padding:0 14px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);
+    color:#F4EDE1;font-family:var(--body);font-size:12.5px;font-weight:600;
+    letter-spacing:-.02em;cursor:pointer;
+  }
+  .lb-btn:active{background:rgba(255,255,255,.24)}
+  .lb-btn[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#1D1A16}
+  .lb-btn.close{background:#F4EDE1;border-color:#F4EDE1;color:#1D1A16}
+  .lb-scroll{
+    flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;
+    padding:2px 10px 14px;text-align:center;overscroll-behavior:contain;
+  }
+  .lb-scroll img{
+    display:inline-block;vertical-align:top;width:100%;max-width:720px;height:auto;
+    border-radius:10px;background:#FBF6EC;
+  }
+  .lb-scroll img.zoomed{width:200%;max-width:none}
+
   @media (max-width:430px){
-    nav.tabs button{font-size:10.5px;padding:8px 1px;letter-spacing:-.06em}
+    nav.tabs{gap:4px}
+    nav.tabs button{font-size:10.5px;padding:8px 4px;letter-spacing:-.05em}
+  }
+  @media (max-width:374px){
+    nav.tabs{gap:3px}
+    nav.tabs button{font-size:10px;padding:7px 3px;letter-spacing:-.05em}
   }
 </style>
 </head>
@@ -930,6 +1031,7 @@
     <button role="tab" id="tabbtn-summary" aria-controls="tab-summary" aria-selected="true">요약</button>
     <button role="tab" id="tabbtn-detail" aria-controls="tab-detail" aria-selected="false">수면·분유</button>
     <button role="tab" id="tabbtn-record" aria-controls="tab-record" aria-selected="false">기록</button>
+    <button role="tab" id="tabbtn-burp" aria-controls="tab-burp" aria-selected="false">트림 자세</button>
     <button role="tab" id="tabbtn-wonder" aria-controls="tab-wonder" aria-selected="false">원더윅스</button>
     <button role="tab" id="tabbtn-reports" aria-controls="tab-reports" aria-selected="false">리포트</button>
     <button role="tab" id="tabbtn-guide" aria-controls="tab-guide" aria-selected="false">안내</button>
@@ -1220,6 +1322,124 @@
     <p class="fine">요약은 그 기간에 쌓인 기록만 집계한 값이에요. 기록을 더하면 다음 리포트에 바로 반영됩니다. 몸 상태에 대한 판단은 소아과 상담을 먼저 하세요.</p>
   </section>
 
+  <!-- ===================== 트림 자세 ===================== -->
+  <section class="panel" id="tab-burp" role="tabpanel" aria-labelledby="tabbtn-burp" hidden>
+
+    <div class="burp-top">
+      <p class="kicker">수유 후 트림</p>
+      <h2>아기 트림 자세 8가지</h2>
+      <p class="desc">인포그래픽을 누르면 크게 볼 수 있어요. 밤중에는 아래 요약 카드로 빠르게 훑어도 좋아요.</p>
+      <div class="filters" id="burpFilters" role="group" aria-label="트림 자세 구분">
+        <button type="button" data-f="all" aria-pressed="true">전체 8</button>
+        <button type="button" data-f="basic" aria-pressed="false">대표 4가지</button>
+        <button type="button" data-f="extra" aria-pressed="false">추가 4가지</button>
+      </div>
+    </div>
+
+    <div class="burp-sec" data-group="basic">
+      <div class="burp-sechead">
+        <p class="kicker">대표 4가지</p>
+        <h2>올바른 아기 트림 자세</h2>
+        <p class="desc">수유 후 아기의 소화를 돕는 4가지 대표 자세</p>
+      </div>
+
+      <div class="card burp-figcard">
+        <div class="burp-figcap">
+          <span class="cap-t">인포그래픽 · 대표 4가지</span>
+          <span class="burp-zoomhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>눌러서 크게 보기</span>
+        </div>
+        <button class="burp-imgbtn" type="button" data-lb="basic" data-title="올바른 아기 트림 자세" aria-label="올바른 아기 트림 자세 인포그래픽 크게 보기">
+          <img src="burp-basic.jpg" alt="올바른 아기 트림 자세 인포그래픽: 어깨에 올려 안기, 무릎에 앉히기, 무릎에 엎어놓기, 가슴에 세워 안기" width="1080" height="1440">
+        </button>
+      </div>
+
+      <div class="burp-grid">
+        <article class="burp-item">
+          <div class="burp-head"><span class="burp-num">1</span><h4>어깨에 올려 안기</h4></div>
+          <p>가장 대표적인 자세로, 아기 턱을 어깨에 편안히 걸치고 한 손으로 엉덩이를 받친 뒤 다른 손으로 등을 부드럽게 토닥입니다.</p>
+          <p class="burp-point">어깨에 가제수건 얹기</p>
+        </article>
+        <article class="burp-item">
+          <div class="burp-head"><span class="burp-num">2</span><h4>무릎에 앉히기</h4></div>
+          <p>아기를 무릎 위에 옆으로 앉히고, 한 손의 엄지와 검지로 아기의 턱과 가슴을 부드럽게 지탱하며(목 누르지 않기), 다른 손으로 등을 아래에서 위로 쓸어올리듯 토닥입니다.</p>
+          <p class="burp-point">목 누르지 않기</p>
+        </article>
+        <article class="burp-item">
+          <div class="burp-head"><span class="burp-num">3</span><h4>무릎에 엎어놓기</h4></div>
+          <p>아기를 보호자의 허벅지 위에 엎드리게 하여, 머리를 가슴보다 살짝 높게 유지한 채 한 손으로 턱·가슴을 받치고 다른 손으로 등을 부드럽게 토닥입니다.</p>
+          <p class="burp-point">머리를 가슴보다 살짝 높게</p>
+        </article>
+        <article class="burp-item">
+          <div class="burp-head"><span class="burp-num">4</span><h4>가슴에 세워 안기</h4></div>
+          <p>아기를 가슴에 수직으로 밀착해 세워 안고, 아기 얼굴이 옆을 보게 한 뒤 한 손으로 엉덩이와 허리를 받치고 다른 손으로 등을 쓸어내려 줍니다.</p>
+          <p class="burp-point">아기 얼굴은 옆을 보게</p>
+        </article>
+      </div>
+
+      <div class="gcard warn burp-tipbox">
+        <h3>트림 꿀팁 &amp; 주의사항</h3>
+        <ul>
+          <li>손바닥을 오목하게 컵 모양으로 만들어 가볍게 토닥여 주세요.</li>
+          <li><b>10~15분간</b> 시도해도 트림을 안 하면 잠시 세워 안아준 뒤 눕혀주세요.</li>
+          <li>수유 중이나 후에 가제수건을 꼭 준비해 주세요.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="burp-sec" data-group="extra">
+      <div class="burp-sechead">
+        <p class="kicker">추가 4가지</p>
+        <h2>추가로 알아두면 좋은 아기 트림 자세</h2>
+        <p class="desc">상황에 따라 활용할 수 있는 다양한 트림 방법과 자세</p>
+      </div>
+
+      <div class="card burp-figcard">
+        <div class="burp-figcap">
+          <span class="cap-t">인포그래픽 · 추가 4가지</span>
+          <span class="burp-zoomhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>눌러서 크게 보기</span>
+        </div>
+        <button class="burp-imgbtn" type="button" data-lb="extra" data-title="추가로 알아두면 좋은 아기 트림 자세" aria-label="추가로 알아두면 좋은 아기 트림 자세 인포그래픽 크게 보기">
+          <img src="burp-extra.jpg" alt="추가로 알아두면 좋은 아기 트림 자세 인포그래픽: 비스듬히 기대어 가슴에 얹기, 팔뚝으로 상체 받쳐 안기, 걸어 다니며 트림 유도하기, 아기띠/슬링 활용해 안기" width="1080" height="1440">
+        </button>
+      </div>
+
+      <div class="burp-grid">
+        <article class="burp-item">
+          <div class="burp-head"><span class="burp-num">1</span><h4>비스듬히 기대어 가슴에 얹기</h4></div>
+          <p>보호자가 소파나 침대에 비스듬히 기댄 상태에서 아기를 가슴 위에 엎드리게 하여 얼굴을 옆으로 뉘이고 등을 부드럽게 쓸거나 토닥입니다.</p>
+          <p class="burp-point">밤중 수유나 휴식 시 편안한 자세</p>
+        </article>
+        <article class="burp-item">
+          <div class="burp-head"><span class="burp-num">2</span><h4>팔뚝으로 상체 받쳐 안기</h4></div>
+          <p>보호자의 한쪽 팔뚝으로 아기의 가슴과 겨드랑이를 넓고 안전하게 받쳐 상체를 약간 앞으로 기울인 뒤, 다른 손으로 등을 아래에서 위로 쓸어내립니다.</p>
+          <p class="burp-point">신생아 상체 지지에 유용</p>
+        </article>
+        <article class="burp-item">
+          <div class="burp-head"><span class="burp-num">3</span><h4>걸어 다니며 트림 유도하기</h4></div>
+          <p>아기를 어깨나 가슴에 밀착해 세워 안은 채 실내를 가볍게 천천히 걸으며, 걸음의 자연스러운 리듬과 함께 등을 리드미컬하게 토닥입니다.</p>
+          <p class="burp-point">자극을 주어 트림이 더 잘 나옴</p>
+        </article>
+        <article class="burp-item">
+          <div class="burp-head"><span class="burp-num">4</span><h4>아기띠/슬링 활용해 안기</h4></div>
+          <p>아기띠나 슬링으로 아기를 가슴에 수직으로 밀착해 세워 안은 뒤 등을 가볍게 쓸어올려 줍니다. 보호자의 손목과 허리 부담을 덜어주는 자세입니다.</p>
+          <p class="burp-point">손목·허리 부담 덜어주는 자세</p>
+        </article>
+      </div>
+
+      <div class="gcard burp-tipbox">
+        <h3>상황별 맞춤 트림 팁</h3>
+        <ul class="burp-sit">
+          <li><b>손목 통증이 있을 때</b>: 무릎에 얹거나 아기띠를 활용해 무게 분산</li>
+          <li><b>밤중 수유 시</b>: 비스듬히 기대어 안고 10~15분간 가볍게 토닥이기</li>
+          <li><b>트림이 늦어질 때</b>: 가볍게 걷거나 상하로 부드럽게 반동 주기 (과도한 흔들림 금지)</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fine">트림 자세는 참고용 안내예요. 아기가 구토를 반복하거나 사레가 자주 들면 소아과에 문의하세요.</p>
+
+  </section>
+
   <section class="panel" id="tab-guide" role="tabpanel" aria-labelledby="tabbtn-guide" hidden>
 
     <div class="gcard">
@@ -1275,6 +1495,7 @@
       <li><b>수면·분유 탭.</b> 최근 7일 평균과 함께 밤잠·낮잠의 비중이 기간별로 어떻게 바뀌었는지, 총량은 그대로인데 1회량이 늘었는지를 한 화면에서 봅니다.</li>
       <li><b>원더윅스 탭.</b> 생년월일을 넣으면 오늘의 생후 일수·주차로 지금이 어느 도약기인지 계산하고, 달력에서 날짜별 도약기와 저녁 마녀시간 시기를 확인합니다.</li>
       <li><b>리포트 탭.</b> 기록을 7일 단위와 달 단위로 묶어 지표와 직전 기간 대비 변화를 자동으로 요약해 쌓아 둡니다. 기간 요약을 눌러 펼쳐 볼 수 있습니다.</li>
+      <li><b>트림 자세 탭.</b> 수유 후 아기 트림 자세 8가지를 인포그래픽과 요약 카드로 보여줍니다. 대표 4가지·추가 4가지로 걸러 볼 수 있고, 인포그래픽을 누르면 크게 확대해 볼 수 있습니다.</li>
         <li><b>CSV로 백업하고 기기 옮기기.</b> 기록 탭의 '내 기록 내보내기'로 CSV 파일을 저장해 두고, 다른 기기에서는 같은 페이지를 열어 'CSV 파일 선택'으로 불러옵니다.</li>
       </ol>
     </section>
@@ -1332,6 +1553,20 @@
     </nav>
     <p>입력한 기록은 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다. 이 페이지에는 Google 광고와 방문 통계(Google Analytics)가 포함되어 있습니다.</p>
   </footer>
+</div>
+
+<!-- 트림 자세 인포그래픽 라이트박스 -->
+<div class="lightbox" id="burpLb" role="dialog" aria-modal="true" aria-labelledby="burpLbTitle" hidden>
+  <div class="lb-bar">
+    <span class="lb-title" id="burpLbTitle"></span>
+    <div class="lb-acts">
+      <button type="button" class="lb-btn" id="burpLbZoom" aria-pressed="false">확대</button>
+      <button type="button" class="lb-btn close" id="burpLbClose">닫기</button>
+    </div>
+  </div>
+  <div class="lb-scroll" id="burpLbScroll">
+    <img id="burpLbImg" alt="">
+  </div>
 </div>
 
 <script>
@@ -2158,16 +2393,121 @@
     });
   }
 
+  /* ---------------- 트림 자세 & 라이트박스 ---------------- */
+  var burpState = { filter:'all' };
+  try{
+    var bf = sessionStorage.getItem('bs.burpf');
+    if(bf === 'all' || bf === 'basic' || bf === 'extra') burpState.filter = bf;
+  }catch(e){}
+
+  function renderBurpFilter(){
+    var fbox = $('burpFilters');
+    if(!fbox) return;
+    var i;
+    var bs = fbox.querySelectorAll('button');
+    for(i=0;i<bs.length;i++){
+      bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-f') === burpState.filter ? 'true' : 'false');
+    }
+    var secs = document.querySelectorAll('#tab-burp .burp-sec');
+    for(i=0;i<secs.length;i++){
+      var g = secs[i].getAttribute('data-group');
+      var on = (burpState.filter === 'all' || burpState.filter === g);
+      if(on){ secs[i].removeAttribute('hidden'); } else { secs[i].setAttribute('hidden',''); }
+    }
+  }
+
+  var lbReturn = null;
+  function openLightbox(btn){
+    var lb = $('burpLb'), lbImg = $('burpLbImg'), lbTitle = $('burpLbTitle'),
+        lbZoom = $('burpLbZoom'), lbScroll = $('burpLbScroll'), lbClose = $('burpLbClose');
+    if(!lb || !lbImg) return;
+    var img = btn.querySelector('img');
+    if(!img) return;
+    var src = img.getAttribute('src');
+    if(!src) return;
+    lbReturn = btn;
+    lbImg.setAttribute('src', src);
+    lbImg.setAttribute('alt', img.getAttribute('alt') || '');
+    lbImg.classList.remove('zoomed');
+    if(lbZoom){ lbZoom.setAttribute('aria-pressed','false'); lbZoom.textContent = '확대'; }
+    if(lbTitle) lbTitle.textContent = btn.getAttribute('data-title') || '트림 자세 인포그래픽';
+    lb.removeAttribute('hidden');
+    document.body.classList.add('lb-open');
+    if(lbScroll){ lbScroll.scrollTop = 0; lbScroll.scrollLeft = 0; }
+    if(lbClose && lbClose.focus) lbClose.focus();
+  }
+  function closeLightbox(){
+    var lb = $('burpLb');
+    if(!lb || lb.hasAttribute('hidden')) return;
+    lb.setAttribute('hidden','');
+    document.body.classList.remove('lb-open');
+    if(lbReturn && lbReturn.focus) lbReturn.focus();
+    lbReturn = null;
+  }
+  function bindBurp(){
+    var fbox = $('burpFilters');
+    if(fbox){
+      fbox.addEventListener('click', function(ev){
+        var el = ev.target;
+        while(el && el !== fbox && !(el.getAttribute && el.getAttribute('data-f'))) el = el.parentNode;
+        if(!el || el === fbox) return;
+        var f = el.getAttribute('data-f');
+        if(f !== 'all' && f !== 'basic' && f !== 'extra') return;
+        burpState.filter = f;
+        try{ sessionStorage.setItem('bs.burpf', f); }catch(e){}
+        renderBurpFilter();
+      });
+    }
+    var imgBtns = document.querySelectorAll('#tab-burp .burp-imgbtn');
+    for(var i=0;i<imgBtns.length;i++){
+      (function(b){ b.addEventListener('click', function(){ openLightbox(b); }); })(imgBtns[i]);
+    }
+    var lb = $('burpLb');
+    var lbScroll = $('burpLbScroll');
+    var lbClose = $('burpLbClose');
+    var lbZoom = $('burpLbZoom');
+    var lbImg = $('burpLbImg');
+    var lbBar = lb ? lb.querySelector('.lb-bar') : null;
+    if(lbClose) lbClose.addEventListener('click', closeLightbox);
+    if(lbZoom){
+      lbZoom.addEventListener('click', function(){
+        if(!lbImg) return;
+        var on = lbImg.classList.toggle('zoomed');
+        lbZoom.setAttribute('aria-pressed', on ? 'true' : 'false');
+        lbZoom.textContent = on ? '맞춤' : '확대';
+        if(lbScroll){ lbScroll.scrollTop = 0; lbScroll.scrollLeft = 0; }
+      });
+    }
+    if(lb){
+      lb.addEventListener('click', function(ev){
+        if(ev.target === lb || ev.target === lbScroll || ev.target === lbBar) closeLightbox();
+      });
+    }
+    document.addEventListener('keydown', function(ev){
+      if(ev.key === 'Escape' || ev.keyCode === 27) closeLightbox();
+    });
+    renderBurpFilter();
+  }
+
   /* ---------------- 이벤트 ---------------- */
-  var TAB_KEYS = ['summary','detail','record','wonder','reports','guide'];
+  var TAB_KEYS = ['summary','detail','record','burp','wonder','reports','guide'];
   function setTab(id){
+    if(id !== 'burp') closeLightbox();
     TAB_KEYS.forEach(function(k){
       var on = k === id;
       var btn = $('tabbtn-' + k), panel = $('tab-' + k);
       btn.setAttribute('aria-selected', on ? 'true' : 'false');
       panel.hidden = !on;
+      if(on){
+        var nav = btn.parentNode;
+        if(nav && nav.scrollWidth > nav.clientWidth){
+          var left = btn.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2;
+          nav.scrollLeft = Math.max(0, left);
+        }
+      }
     });
     if(id === 'summary'){ renderAll(); }
+    if(id === 'burp'){ renderBurpFilter(); }
     window.scrollTo(0,0);
   }
   TAB_KEYS.forEach(function(k){
@@ -2175,6 +2515,7 @@
   });
   bindWonder();
   bindReports();
+  bindBurp();
 
   $('saveBaby').addEventListener('click', function(){
     S.name = $('inName').value.trim().slice(0,30);
